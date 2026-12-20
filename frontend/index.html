@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101311" />
+    <title>Envision | Telemetry intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Envision dashboard home">
+          <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+          <span>envision<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="side-section">
+          <p class="side-label">WORKSPACE</p>
+          <button class="nav-item active" data-view="overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            <span>Overview</span>
+          </button>
+          <button class="nav-item" data-view="dataset">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8.5" ry="3"/><path d="M3.5 5v7c0 1.66 3.81 3 8.5 3s8.5-1.34 8.5-3V5M3.5 12v7c0 1.66 3.81 3 8.5 3s8.5-1.34 8.5-3v-7"/></svg>
+            <span>Dataset explorer</span>
+          </button>
+          <button class="nav-item" data-view="models">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8l8-4.5Z"/><path d="m4.5 8.2 7.5 4.3 7.5-4.3M12 12.5v8"/></svg>
+            <span>Model registry</span>
+          </button>
+        </div>
+
+        <div class="channel-heading">
+          <p class="side-label">CHANNELS</p>
+          <span id="channel-count" class="count-pill">-</span>
+        </div>
+        <label class="search-box sidebar-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="channel-search" type="search" placeholder="Find a channel..." autocomplete="off" />
+          <kbd>/</kbd>
+        </label>
+        <label class="trained-filter">
+          <input id="trained-filter" type="checkbox" />
+          <span class="toggle-track"><span></span></span>
+          <span>Trained models only</span>
+        </label>
+        <div id="channel-list" class="channel-list" aria-label="Telemetry channels"></div>
+        <div class="sidebar-footer">
+          <span class="avatar">ES</span>
+          <span class="profile-copy"><strong>Envision Space</strong><small>Mission workspace</small></span>
+          <span class="more-icon">...</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>WORKSPACE</span><span class="crumb-slash">/</span><strong id="breadcrumb">Overview</strong></div>
+          <div class="topbar-right">
+            <span class="live-indicator"><i></i> SYSTEM OPERATIONAL</span>
+            <span class="topbar-divider"></span>
+            <button id="help-button" class="icon-button" aria-label="About this dashboard" title="About this dashboard">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.25 2.25 0 1 1 3.72 1.7c-.92.76-1.52 1.1-1.52 2.3M12 16.5h.01"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="page-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span>MISSION CONTROL <span class="eyebrow-dot">|</span> TELEMETRY INTELLIGENCE</p>
+              <h1 id="page-title">See beyond the signal<span class="title-period">.</span></h1>
+              <p id="page-description" class="page-description">Explore spacecraft telemetry and surface unusual behavior with channel-specific LSTM models.</p>
+            </div>
+            <div class="heading-actions">
+              <label class="mobile-channel-picker">
+                <span>CHANNEL</span>
+                <select id="mobile-channel-select" aria-label="Select telemetry channel">
+                  <option value="">Choose channel...</option>
+                </select>
+              </label>
+              <div class="data-source"><span class="source-icon">E</span><span><small>DATA SOURCE</small><strong>ESA Mission 1</strong></span></div>
+            </div>
+          </section>
+
+          <section class="metric-grid" aria-label="Workspace summary">
+            <article class="metric-card">
+              <div class="metric-top"><span>TELEMETRY CHANNELS</span><span class="metric-icon green">+</span></div>
+              <div class="metric-value" id="metric-channels">-</div>
+              <div class="metric-foot"><span class="metric-dot"></span>Available to explore</div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>TRAINED MODELS</span><span class="metric-icon purple">L</span></div>
+              <div class="metric-value" id="metric-models">-</div>
+              <div class="metric-foot"><span class="tiny-square purple-square"></span>Independent channel classifiers</div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>ANOMALY INTERVALS</span><span class="metric-icon amber">!</span></div>
+              <div class="metric-value" id="metric-labels">-</div>
+              <div class="metric-foot"><span class="tiny-square amber-square"></span>Ground-truth annotations</div>
+            </article>
+            <article class="metric-card accent-card">
+              <div class="metric-top"><span>MODEL COVERAGE</span><span class="metric-icon cyan">%</span></div>
+              <div class="metric-value"><span id="metric-coverage">-</span><small>%</small></div>
+              <div class="metric-foot"><span id="coverage-copy">- channels have a trained model</span></div>
+            </article>
+          </section>
+
+          <section class="explorer-section">
+            <div class="section-title-row">
+              <div>
+                <div class="section-kicker">SIGNAL EXPLORER <span class="kicker-line"></span></div>
+                <h2 id="selected-channel-title">Select a channel</h2>
+                <p id="selected-channel-subtitle" class="section-subtitle">Choose any channel in the list to inspect its signal and dataset rows.</p>
+              </div>
+              <div class="selection-actions">
+                <label class="range-select">
+                  <span>TIME RANGE</span>
+                  <select id="range-select" aria-label="Chart time range">
+                    <option value="24h">Last 24 hours</option>
+                    <option value="7d" selected>Last 7 days</option>
+                    <option value="all">Full history</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="explorer-grid">
+              <article class="panel chart-panel">
+                <div class="panel-heading">
+                  <div><h3>Telemetry signal</h3><p id="chart-caption">Select a channel to load its history</p></div>
+                  <div class="chart-legend"><span class="legend-line"></span><span>Observed value</span><span class="legend-anomaly"></span><span>Anomaly label</span></div>
+                </div>
+                <div class="chart-wrap">
+                  <canvas id="signal-chart" aria-label="Telemetry history chart"></canvas>
+                  <div id="chart-empty" class="chart-empty"><span class="empty-orbit">O</span><strong>Choose a signal to begin</strong><span>Telemetry history will appear here</span></div>
+                </div>
+                <div class="chart-footer"><span id="chart-point-count">- DATA POINTS</span><span id="chart-date-range">-</span></div>
+              </article>
+
+              <article class="panel inference-panel">
+                <div class="panel-heading">
+                  <div><h3>Model inference</h3><p>Latest 64-sample window</p></div>
+                  <span id="model-status" class="status-chip neutral">NO CHANNEL</span>
+                </div>
+                <div class="inference-content">
+                  <div id="score-ring" class="score-ring"><div><strong id="score-value">-</strong><span>ANOMALY SCORE</span></div></div>
+                  <p id="inference-message" class="inference-message">Select a channel with a trained model to run inference.</p>
+                  <button id="run-inference" class="primary-button" disabled>
+                    <span>Run latest inference</span><span class="button-arrow">+</span>
+                  </button>
+                  <div class="threshold-row"><span>Channel threshold</span><strong id="threshold-value">-</strong></div>
+                  <div class="threshold-track"><span id="threshold-marker"></span></div>
+                </div>
+                <div id="inference-window" class="inference-window">MODEL RUNS ON DEMAND</div>
+              </article>
+            </div>
+
+            <div class="lower-grid">
+              <article class="panel data-panel">
+                <div class="panel-heading table-heading">
+                  <div><h3>Dataset preview</h3><p id="table-caption">A paginated view of the selected channel</p></div>
+                  <div class="table-controls"><span id="row-range">0-0 of 0 rows</span><button id="previous-page" class="pager-button" aria-label="Previous dataset page" disabled>&lt;</button><button id="next-page" class="pager-button" aria-label="Next dataset page" disabled>&gt;</button></div>
+                </div>
+                <div class="table-scroll">
+                  <table>
+                    <thead><tr><th>TIME (UTC)</th><th>OBSERVED VALUE</th><th>DATA STATUS</th></tr></thead>
+                    <tbody id="dataset-rows"><tr><td class="table-empty" colspan="3">Select a channel to preview its data.</td></tr></tbody>
+                  </table>
+                </div>
+              </article>
+              <article class="panel labels-panel">
+                <div class="panel-heading">
+                  <div><h3>Anomaly annotations</h3><p>Ground-truth intervals for this channel</p></div>
+                  <span id="label-count" class="count-pill">0</span>
+                </div>
+                <div id="label-list" class="label-list"><div class="annotation-empty">Select a channel to view its labeled intervals.</div></div>
+              </article>
+            </div>
+            <footer class="page-footer"><span>ENVISION TELEMETRY INTELLIGENCE</span><span>Data displayed in UTC <i>|</i> Inference uses the saved channel-specific model</span></footer>
+          </section>
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        </div>
+      </main>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
